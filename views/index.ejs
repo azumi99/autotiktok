@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner">
+      <i class="fas fa-spinner fa-spin"></i>
+      <p>Memuat...</p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fab fa-tiktok"></i>
+          <h1>TikTok Video Scraper</h1>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav" id="mainNav">
+    <div class="container">
+      <ul class="nav-list">
+        <li>
+          <button class="nav-btn active" data-tab="scrape">
+            <i class="fas fa-scrape"></i>
+            <span>Scrape</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="results">
+            <i class="fas fa-folder"></i>
+            <span>Hasil</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="help">
+            <i class="fas fa-question-circle"></i>
+            <span>Bantuan</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main">
+    <div class="container">
+
+      <!-- Scrape Tab -->
+      <section class="tab-content active" id="scrapeTab">
+        <div class="card">
+          <div class="card-header">
+            <h2>Mulai Scraping</h2>
+          </div>
+          <div class="card-body">
+
+            <!-- Platform Selector -->
+            <div class="platform-selector" style="display: none;">
+              <button class="platform-btn active" data-platform="tiktok">
+                <i class="fab fa-tiktok"></i>
+                <span>TikTok</span>
+              </button>
+              <button class="platform-btn" data-platform="douyin">
+                <i class="fas fa-fire"></i>
+                <span>Douyin</span>
+              </button>
+            </div>
+
+            <!-- Mode Selector -->
+            <div class="mode-selector">
+              <button class="mode-btn active" data-mode="user">
+                <i class="fas fa-user"></i>
+                <span>Scrape User</span>
+              </button>
+              <button class="mode-btn" data-mode="video">
+                <i class="fas fa-video"></i>
+                <span>Scrape Video</span>
+              </button>
+            </div>
+
+            <!-- User Mode Form -->
+            <form id="userForm" class="scrape-form active">
+              <div class="form-group">
+                <label for="username">
+                  <i class="fas fa-at"></i>
+                  Username TikTok
+                </label>
+                <input
+                  type="text"
+                  id="username"
+                  name="username"
+                  placeholder="Contoh: justinbieber"
+                  required
+                >
+                <small>Username tanpa simbol @</small>
+              </div>
+
+              <div class="form-group">
+                <label for="maxVideos">
+                  <i class="fas fa-video"></i>
+                  Jumlah Video
+                </label>
+                <input
+                  type="number"
+                  id="maxVideos"
+                  name="maxVideos"
+                  min="1"
+                  max="100"
+                  value="10"
+                  required
+                >
+                <small>Maksimal 100 video</small>
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-play"></i>
+                Mulai Scraping
+              </button>
+            </form>
+
+            <!-- Video Mode Form -->
+            <form id="videoForm" class="scrape-form">
+              <div class="form-group">
+                <label for="videoUrl">
+                  <i class="fas fa-link"></i>
+                  URL Video TikTok
+                </label>
+                <textarea
+                  id="videoUrl"
+                  name="videoUrl"
+                  placeholder="https://www.tiktok.com/@username/video/1234567890"
+                ></textarea>
+                <small>Paste link video TikTok</small>
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-play"></i>
+                Scraping Video
+              </button>
+            </form>
+
+          </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="card progress-card" id="progressCard" style="display: none;">
+          <div class="card-header">
+            <h2>Progress Scraping</h2>
+          </div>
+          <div class="card-body">
+            <div class="progress-info">
+              <div class="progress-status">
+                <i class="fas fa-spinner fa-spin"></i>
+                <span id="progressStatus">Sedang memproses...</span>
+              </div>
+              <div class="progress-percentage" id="progressPercentage">0%</div>
+            </div>
+
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="progress-details">
+              <p id="progressDetails">Memulai scraping...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="card" id="resultsCard" style="display: none;">
+          <div class="card-header">
+            <h2>Hasil Scraping</h2>
+            <button class="btn btn-secondary" id="clearResults">
+              <i class="fas fa-trash"></i>
+              Hapus
+            </button>
+          </div>
+          <div class="card-body">
+            <div id="scrapingResults"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Tab -->
+      <section class="tab-content" id="resultsTab">
+        <!-- Results Header -->
+        <div class="card">
+          <div class="card-header">
+            <h2>
+              <i class="fas fa-folder-open"></i>
+              Riwayat Scraping
+            </h2>
+            <button class="btn btn-secondary" id="refreshResults">
+              <i class="fas fa-sync"></i>
+              Refresh
+            </button>
+          </div>
+          <div class="card-body">
+            <p style="color: var(--gray); margin-bottom: 1rem;">
+              <i class="fas fa-info-circle"></i>
+              Video yang berhasil didownload akan ditampilkan di bawah ini. Klik video untuk memutar.
+            </p>
+          </div>
+        </div>
+
+        <!-- Video Grid -->
+        <div id="historyList" class="video-grid" style="margin-top: 1.5rem;">
+          <div class="loading" style="grid-column: 1 / -1;">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Memuat riwayat...</p>
+          </div>
+        </div>
+
+        <!-- Result Detail Modal -->
+        <div class="card" id="detailCard" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1001; overflow-y: auto; margin: 0; border-radius: 0;">
+          <div class="card-header" style="position: sticky; top: 0; background: white; z-index: 1002; box-shadow: var(--shadow);">
+            <h2>
+              <i class="fas fa-info-circle"></i>
+              Detail Hasil
+            </h2>
+            <button class="btn btn-secondary" id="closeDetail">
+              <i class="fas fa-times"></i>
+              Tutup
+            </button>
+          </div>
+          <div class="card-body" style="max-width: 800px; margin: 0 auto; padding: 2rem 1rem;">
+            <div id="detailContent"></div>
+          </div>
+        </div>
+
+        <!-- Facebook Post Modal -->
+        <div id="facebookModal" class="modal" style="display: none;">
+          <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+              <h2>📤 Post to Facebook</h2>
+              <button class="btn-close" id="closeFacebookModalBtn">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+            <div class="modal-body">
+              <form id="facebookPostForm">
+                <div class="form-group">
+                  <label for="facebookPage">Pilih Halaman Facebook</label>
+                  <select id="facebookPage" required>
+                    <option value="">Loading pages...</option>
+                  </select>
+                  <small>Halaman Facebook Anda akan muncul di sini</small>
+                </div>
+
+                <div class="form-group">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                    <label for="facebookCaption" style="margin: 0;">Caption (Opsional)</label>
+                    <button
+                      type="button"
+                      class="btn btn-sm"
+                      id="generateAICaptionBtn"
+                      style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; font-size: 0.75rem;">
+                      <i class="fas fa-magic"></i>
+                      Generate AI Caption
+                    </button>
+                  </div>
+                  <textarea
+                    id="facebookCaption"
+                    name="facebookCaption"
+                    rows="4"
+                    placeholder="Tulis caption untuk video atau klik 'Generate AI Caption'..."
+                  ></textarea>
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <small>Caption akan diposting bersama video</small>
+                    <small id="aiCaptionStatus" style="color: var(--primary); display: none;">
+                      <i class="fas fa-spinner fa-spin"></i> Generating...
+                    </small>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div id="facebookVideoInfo" style="padding: 1rem; background: var(--light); border-radius: var(--radius);">
+                    <strong>Video:</strong> <span id="facebookVideoName"></span>
+                  </div>
+                </div>
+
+                <div id="facebookPostProgress" style="display: none;">
+                  <div class="progress-bar" style="width: 100%; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden;">
+                    <div class="progress-fill" style="width: 0%; height: 100%; background: var(--primary); transition: width 0.3s;"></div>
+                  </div>
+                  <p style="text-align: center; margin-top: 0.5rem; color: var(--gray);" id="facebookPostStatus">Posting...</p>
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" id="cancelFacebookBtn">Batal</button>
+              <button type="button" class="btn btn-primary" id="postToFacebookBtn">
+                <i class="fab fa-facebook-f"></i>
+                Post to Facebook
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overlay for modal -->
+        <div id="modalOverlay" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000;"></div>
+      </section>
+
+      <!-- Help Tab -->
+      <section class="tab-content" id="helpTab">
+        <div class="card">
+          <div class="card-header">
+            <h2>Bantuan</h2>
+          </div>
+          <div class="card-body">
+            <div class="help-content">
+              <h3>Cara Menggunakan</h3>
+
+              <div class="help-section">
+                <h4>📱 Scrape User</h4>
+                <ol>
+                  <li>Masukkan username TikTok (tanpa @)</li>
+                  <li>Tentukan jumlah video yang ingin di-scrape</li>
+                  <li>Klik "Mulai Scraping"</li>
+                  <li>Tunggu proses selesai</li>
+                </ol>
+              </div>
+
+              <div class="help-section">
+                <h4>🎬 Scrape Video</h4>
+                <ol>
+                  <li>Copy URL video dari TikTok</li>
+                  <li>Paste URL ke form yang tersedia</li>
+                  <li>Klik "Scraping Video"</li>
+                  <li>Tunggu proses selesai</li>
+                </ol>
+              </div>
+
+              <div class="help-section">
+                <h4>💾 Menyimpan Hasil</h4>
+                <p>Semua hasil scraping otomatis disimpan dan dapat diakses melalui tab "Hasil"</p>
+              </div>
+
+              <div class="help-section">
+                <h4>⚠️ Tips</h4>
+                <ul>
+                  <li>Gunakan username yang valid (akun public)</li>
+                  <li>Jangan terlalu banyak scrape dalam waktu singkat</li>
+                  <li>Pastikan koneksi internet stabil</li>
+                  <li>Hasil dapat didownload dalam format JSON</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <div class="toast-content">
+      <i class="fas fa-check-circle" id="toastIcon"></i>
+      <p id="toastMessage"></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2024 TikTok Scraper. Dibuat dengan ❤️</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/facebook-fix.js"></script>
+</body>
+</html>

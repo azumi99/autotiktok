@@ -1,0 +1,26 @@
+{
+  "videoId": "7370585943083994373",
+  "originalUrl": "https://www.tiktok.com/@sovviikk/video/7370585943083994373?q=nature&t=1775220554949",
+  "videoUrl": "https://v16-webapp-prime.tiktok.com/video/tos/useast2a/tos-useast2a-ve-0068c001/oEfmaXRJELDSiJAEzlFOcQfOB0GxIQBgZHgJ9A/?a=1988&bti=ODszNWYuMDE6&&bt=2669&ft=I~da4oA-D12Nv-Dee.IxR7GNWlBF-UjNSbopiX&mime_type=video_mp4&rc=Zjs5NGlkOmU0aTo8ZDc8ZUBpMzY3aGo5cjpzczMzNzczM0A1LTUzNDYvXjAxXzNfMDUyYSNxazNjMmQ0NDFgLS1kMTZzcw%3D%3D&btag=e00070000&expire=1775393542&l=202604032052120171DB60254836EE772F&ply_type=2&policy=2&signature=d6433ef8e5c19cd59640d76e84d6e420&tk=tt_chain_token",
+  "description": "freedom #life #viral #sea #nature #trendy ",
+  "title": "freedom #life #viral #sea #nature #trendy ",
+  "author": {
+    "username": "sovviikk",
+    "profileUrl": "https://www.tiktok.com/@sovviikk"
+  },
+  "music": "",
+  "image": "",
+  "siteName": "TikTok",
+  "stats": {
+    "likes": "2K",
+    "comments": "1533",
+    "shares": "N/A",
+    "plays": "N/A"
+  },
+  "scrapedAt": "2026-04-03T12:52:12.934Z",
+  "method": "simple-http",
+  "note": "Basic scraping - limited data available",
+  "downloaded": true,
+  "downloadPath": "downloads/sovviikk_7370585943083994373.mp4",
+  "downloadFilename": "sovviikk_7370585943083994373.mp4"
+}
